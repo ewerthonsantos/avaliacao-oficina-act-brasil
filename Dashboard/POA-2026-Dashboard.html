@@ -394,7 +394,7 @@
     overflow:hidden; box-shadow:var(--shadow-card);
   }
   .fin-table-scroll{overflow-x:auto;}
-  table.fin-table{width:100%; min-width:560px; border-collapse:collapse; font-size:.88rem;}
+  table.fin-table{width:100%; min-width:680px; border-collapse:collapse; font-size:.88rem;}
   table.fin-table thead th{
     text-align:left; padding:14px 18px; background:var(--forest); color:var(--cream);
     font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700;
@@ -425,6 +425,38 @@
   tr.total-row{background:var(--cream-2); font-weight:800;}
   tr.total-row td{border-bottom:none; padding-top:16px; padding-bottom:16px;}
   .fin-note{font-size:.78rem; color:var(--ink-faint); padding:12px 18px 0; font-style:italic;}
+
+  /* ---- impacto ---- */
+  .imp-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:22px;
+  }
+  .imp-grid .kpi-sub{display:block; font-size:.74rem; color:var(--ink-faint); font-weight:600; margin-top:3px;}
+  .imp-cols{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:40px; align-items:start;}
+  .imp-card-title{font-size:1.05rem; font-weight:800; margin:0 0 4px;}
+  .imp-card-sub{font-size:.86rem; color:var(--ink-soft); margin:0 0 18px;}
+  .benef-total{font-weight:900; font-size:clamp(2rem,3.4vw,2.8rem); letter-spacing:-.02em; color:var(--forest); font-variant-numeric:tabular-nums; line-height:1;}
+  .benef-total-lbl{font-size:.86rem; color:var(--ink-soft); font-weight:600; margin:6px 0 20px;}
+  .segbar .seg-dir{background:var(--olive); width:0%; transition:width 1.2s var(--ease);}
+  .segbar .seg-ind{background:var(--earth); width:0%; transition:width 1.2s var(--ease);}
+  .benef-split{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;}
+  .benef-split .fin-stat .num{font-size:1.35rem;}
+  .benef-split .sw{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px;}
+  .barlist--compact{gap:10px;}
+  .barlist--compact .barrow{grid-template-columns:150px 1fr 48px;}
+  .barlist--compact .bartrack{height:22px;}
+  .imp-sub-label{
+    font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700;
+    color:var(--olive-dark); margin:0 0 14px;
+  }
+  .dest-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
+  .dest-card{
+    background:var(--cream-2); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:20px 20px 18px; display:flex; flex-direction:column; gap:8px;
+  }
+  .dest-region{font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--olive-dark);}
+  .dest-num{font-weight:900; font-size:1.6rem; color:var(--forest); font-variant-numeric:tabular-nums; line-height:1.1;}
+  .dest-num small{font-size:.55em; font-weight:700; color:var(--ink-soft); margin-left:4px;}
+  .dest-text{font-size:.86rem; color:var(--ink-soft); line-height:1.55; margin:0;}
 
   /* ---- process cards ---- */
   .proc-grid{
@@ -624,12 +656,18 @@
     .terr-cols{grid-template-columns:1fr; gap:32px;}
     .proc-grid{grid-template-columns:repeat(2,1fr);}
     .fin-summary{grid-template-columns:1fr;}
+    .imp-grid{grid-template-columns:repeat(2,1fr);}
+    .imp-cols{grid-template-columns:1fr;}
+    .dest-grid{grid-template-columns:repeat(2,1fr);}
     .nav-brand span{display:none;}
   }
   @media (max-width: 640px){
     .kpi-grid{grid-template-columns:1fr 1fr;}
     .proc-grid{grid-template-columns:1fr;}
+    .dest-grid{grid-template-columns:1fr;}
     .barrow{grid-template-columns:1fr; gap:8px;}
+    .barlist--compact .barrow{grid-template-columns:110px 1fr 36px; gap:10px;}
+    .barlist--compact .barrow-val{text-align:right;}
     .barrow-val{text-align:left;}
     table.fin-table{font-size:.8rem;}
     table.fin-table thead th, table.fin-table tbody td{padding:10px 10px;}
@@ -647,6 +685,7 @@
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#visao-geral">Visão geral</a>
+      <a href="#impacto">Impacto</a>
       <a href="#estrategias">Estratégias</a>
       <a href="#financeiro">Financeiro</a>
       <a href="#processos">Processos</a>
@@ -675,7 +714,7 @@
       <span class="eyebrow">the Amazon Conservation Team · ACT Brasil</span>
     </div>
     <h1 class="hero-title"><small>Painel executivo</small>Plano Operativo<br>Anual 2026</h1>
-    <p class="hero-sub">Um retrato da execução de <b>135 atividades</b> em <b>11 processos</b> amazônicos — território, governança e modos de vida a serviço de <b>16 Terras Indígenas</b> e <b>32 Povos</b>.</p>
+    <p class="hero-sub">Um retrato da execução de <b>135 atividades</b> em <b>11 processos</b> amazônicos — território, governança e modos de vida a serviço de <b>17 Terras Indígenas</b> e <b>32 Povos</b>.</p>
 
     <div class="gauges">
       <div class="gauge-card reveal">
@@ -701,12 +740,12 @@
         </div>
         <div class="gauge-copy">
           <p class="gauge-label">Execução financeira</p>
-          <p class="gauge-detail">R$ 2,26 M executados de R$ 6,11 M orçados <em>(dados até 10/06)</em></p>
+          <p class="gauge-detail">R$ 2,23 M executados de R$ 6,11 M orçados <em>(jan–ago)</em></p>
         </div>
       </div>
     </div>
 
-    <p class="hero-insight reveal">entregas <b>à frente do ritmo financeiro</b>: a execução física (55,6%) supera em quase 19 pontos a execução orçamentária (36,96%, dados até 10/06) — sinal de eficiência das equipes de campo, com espaço para acelerar o desembolso.</p>
+    <p class="hero-insight reveal">Entregas <b>à frente do ritmo financeiro</b>: a execução física (55,6%) supera em cerca de 19 pontos a execução orçamentária (36,50%). <b>Levantamento realizado com dados de janeiro a agosto de 2026.</b></p>
 
     <div class="scroll-cue"><span class="dot"></span> Role para explorar o painel</div>
   </div>
@@ -740,13 +779,52 @@
   </div>
 </section>
 
-<!-- ============== 02 ESTRATÉGIAS ============== -->
+<!-- ============== 02 IMPACTO ============== -->
+<section class="block block--paper" id="impacto">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">02 · Impacto</span>
+      <h2>Alcance dos Programas do Brasil</h2>
+      <p>Visão consolidada da execução em 2026: territórios, povos, aldeias e comunidades, organizações parceiras, área territorial, população e beneficiários diretos e indiretos.</p>
+    </div>
+
+    <div class="imp-grid" id="impGrid"></div>
+
+    <div class="imp-cols">
+      <div class="chart-card reveal">
+        <p class="imp-card-title">Beneficiários</p>
+        <p class="imp-card-sub">Pessoas alcançadas direta ou indiretamente pelo conjunto das ações.</p>
+        <div class="benef-total" data-count="26886">0</div>
+        <div class="benef-total-lbl">pessoas alcançadas</div>
+        <div class="segbar" id="benefBar">
+          <div class="seg-dir" id="segDir"></div>
+          <div class="seg-ind" id="segInd"></div>
+        </div>
+        <div class="benef-split">
+          <div class="fin-stat"><div class="num">6.319</div><div class="lbl"><span class="sw" style="background:var(--olive);"></span>Diretos · 23,5%</div></div>
+          <div class="fin-stat"><div class="num">20.567</div><div class="lbl"><span class="sw" style="background:var(--earth);"></span>Indiretos · 76,5%</div></div>
+        </div>
+      </div>
+
+      <div class="chart-card reveal">
+        <p class="imp-card-title">Oficinas previstas no POA</p>
+        <p class="imp-card-sub"><b>45 oficinas</b> em 30 atividades de 9 processos, com atendimento a mais de 1.000 pessoas.</p>
+        <div class="barlist barlist--compact" id="oficinasList"></div>
+      </div>
+    </div>
+
+    <h4 class="imp-sub-label reveal">Destaques territoriais e temáticos</h4>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- ============== 03 ESTRATÉGIAS ============== -->
 <section class="block block--alt" id="estrategias">
   <div class="container">
     <div class="head reveal">
-      <span class="eyebrow">02 · Estratégias</span>
+      <span class="eyebrow">03 · Estratégias</span>
       <h2>Onde o esforço está concentrado</h2>
-      <p>Distribuição das 135 atividades por estratégia. Governança concentra quase 4 em cada 10 atividades do plano; território vem em seguida.</p>
+      <p>Distribuição das 135 atividades por estratégia. Governança concentra mais de 4 em cada 10 atividades do plano (43%); território vem em seguida, com 32%. Todas as atividades estão vinculadas a uma estratégia.</p>
     </div>
 
     <div class="chart-card reveal">
@@ -762,19 +840,19 @@
   </div>
 </section>
 
-<!-- ============== 03 FINANCEIRO ============== -->
+<!-- ============== 04 FINANCEIRO ============== -->
 <section class="block block--paper" id="financeiro">
   <div class="container">
     <div class="head reveal">
-      <span class="eyebrow">03 · Financeiro</span>
+      <span class="eyebrow">04 · Financeiro</span>
       <h2>Orçamento por processo</h2>
-      <p>R$ 6,11 milhões orçados para 2026. A execução financeira varia fortemente entre processos — de 0% a 93% — com média ponderada de 36,96% (dados até 10/06).</p>
+      <p>R$ 6,11 milhões orçados para 2026 e R$ 2,23 milhões executados de janeiro a agosto. A execução financeira varia fortemente entre processos — de 9% a 85% — com média ponderada de 36,50%.</p>
     </div>
 
     <div class="fin-summary reveal">
       <div class="fin-stat"><div class="num">R$ 6,11 M</div><div class="lbl">Orçamento total POA 2026</div></div>
-      <div class="fin-stat"><div class="num">R$ 2,26 M</div><div class="lbl">Executado até o momento</div></div>
-      <div class="fin-stat"><div class="num">36,96%</div><div class="lbl">Execução média ponderada pelo orçamento · dados até 10/06</div></div>
+      <div class="fin-stat"><div class="num">R$ 2,23 M</div><div class="lbl">Executado de janeiro a agosto</div></div>
+      <div class="fin-stat"><div class="num">36,50%</div><div class="lbl">Execução média ponderada pelo orçamento · jan–ago</div></div>
     </div>
 
     <div class="fin-table-wrap reveal">
@@ -784,22 +862,23 @@
             <tr>
               <th data-sort="processo">Processo <span class="arrow">↕</span></th>
               <th data-sort="orcado">Valor orçado POA 2026 <span class="arrow">↕</span></th>
+              <th data-sort="executado">Executado jan–ago <span class="arrow">↕</span></th>
               <th data-sort="pct">% Execução <span class="arrow">↕</span></th>
             </tr>
           </thead>
           <tbody id="finBody"></tbody>
         </table>
       </div>
-      <p class="fin-note">Execução média ponderada pelo orçamento de cada processo — não a média simples dos percentuais. Percentuais de execução com dados até 10/06.</p>
+      <p class="fin-note">Execução média ponderada pelo orçamento de cada processo — não a média simples dos percentuais. Valores executados de janeiro a agosto de 2026.</p>
     </div>
   </div>
 </section>
 
-<!-- ============== 04 PROCESSOS ============== -->
+<!-- ============== 05 PROCESSOS ============== -->
 <section class="block block--alt" id="processos">
   <div class="container">
     <div class="head reveal">
-      <span class="eyebrow">04 · Processos</span>
+      <span class="eyebrow">05 · Processos</span>
       <h2>Resultados por processo</h2>
       <p>Cada processo combina diferentes eixos de governança, território e modos de vida. Toque em um card para ver os eixos de atuação específicos.</p>
     </div>
@@ -807,11 +886,11 @@
   </div>
 </section>
 
-<!-- ============== 05 TERRITÓRIO ============== -->
+<!-- ============== 06 TERRITÓRIO ============== -->
 <section class="block block--dark" id="territorio">
   <div class="container">
     <div class="head reveal">
-      <span class="eyebrow">05 · Território</span>
+      <span class="eyebrow">06 · Território</span>
       <h2>Onde atuamos</h2>
     </div>
     <p class="terr-quote reveal">"Estamos em diferentes regiões amazônicas, cada uma com seus próprios contextos, desafios e potencialidades."</p>
@@ -835,7 +914,7 @@
 
       <div>
         <div class="chip-block reveal">
-          <h4>Nós apoiamos 16 Terras Indígenas</h4>
+          <h4>Nós apoiamos 17 Terras Indígenas</h4>
           <div class="chip-cloud" id="terrasCloud"></div>
         </div>
         <div class="chip-block reveal">
@@ -871,32 +950,69 @@
 (function(){
   "use strict";
 
-  /* ============== DATA (fiel à planilha "Informações para dashboard.xlsx") ============== */
+  /* ============== DATA (fiel à planilha "Informações para dashboard (2).xlsx" e ao documento
+     "Contribuição Monitoramento Programas do Brasil_CLC OUT 2026" — seção Impacto) ============== */
   const KPI = { processos:11, atividades:135, resultados:47, iniciadas:75, naoIniciadas:60, pctExecucao:0.5556 };
 
   const ESTRATEGIAS = [
-    { key:'gov',   nome:'Governança',      sub:'Governance',   total:53, pct:0.393, color:'var(--data-governanca)' },
-    { key:'terr',  nome:'Território',      sub:'Land',         total:37, pct:0.274, color:'var(--data-territorio)' },
-    { key:'meios', nome:'Meios de Vida',   sub:'Livelihoods',  total:30, pct:0.222, color:'var(--data-meios)' },
-    { key:'sem',   nome:'Sem estratégia',  sub:'sem correspondência', total:13, pct:0.096, color:'var(--data-sem)', hatch:true },
-    { key:'trans', nome:'Transversal',     sub:'',             total:2,  pct:0.015, color:'var(--data-transversal)' },
+    { key:'gov',   nome:'Governança',      sub:'Governance',   total:58, pct:58/135, color:'var(--data-governanca)' },
+    { key:'terr',  nome:'Território',      sub:'Land',         total:43, pct:43/135, color:'var(--data-territorio)' },
+    { key:'meios', nome:'Meios de Vida',   sub:'Livelihoods',  total:32, pct:32/135, color:'var(--data-meios)' },
+    { key:'trans', nome:'Transversal',     sub:'',             total:2,  pct:2/135,  color:'var(--data-transversal)' },
   ];
+  // Não entra mais na distribuição por estratégia, mas a tabela de resumo por processo ainda o usa.
+  const SEM_ESTRATEGIA = { key:'sem', nome:'Sem estratégia', sub:'sem correspondência', color:'var(--data-sem)' };
 
   const FINANCEIRO = [
-    { processo:'Alto Solimões: Kokama',  orcado:1748939, pct:0.43 },
-    { processo:'Tocantins',              orcado:1167598, pct:0.08 },
-    { processo:'Japurá',                 orcado:368104,  pct:0.59 },
-    { processo:'Tumucumaque',            orcado:931859,  pct:0.57 },
-    { processo:'Mulheres',               orcado:157683,  pct:0.79 },
-    { processo:'Wai Wai',                orcado:508898,  pct:0.13 },
-    { processo:'Xingu',                  orcado:654000,  pct:0.48 },
-    { processo:'Yanomami',               orcado:119188,  pct:0.22 },
-    { processo:'Outros',                 orcado:58071,   pct:0.00 },
-    { processo:'Piaci',                  orcado:74090,   pct:0.93 },
-    { processo:'Alto Solimões: Tikuna',  orcado:320941,  pct:0.20 },
+    { processo:'Alto Solimões: Kokama',  orcado:1748939, executado:879892.67, pct:0.5031 },
+    { processo:'Tocantins',              orcado:1167598, executado:104661.01, pct:0.0896 },
+    { processo:'Japurá',                 orcado:368104,  executado:170033.71, pct:0.4619 },
+    { processo:'Tumucumaque',            orcado:931859,  executado:402621.40, pct:0.4321 },
+    { processo:'Mulheres',               orcado:157683,  executado:134585.42, pct:0.8535 },
+    { processo:'Wai Wai',                orcado:508898,  executado:82365.08,  pct:0.1618 },
+    { processo:'Xingu',                  orcado:654000,  executado:339678.44, pct:0.5194 },
+    { processo:'Yanomami',               orcado:119188,  executado:25324.89,  pct:0.2125 },
+    { processo:'Outros',                 orcado:58071,   executado:16437.00,  pct:0.2831 },
+    { processo:'Piaci',                  orcado:74090,   executado:25270.54,  pct:0.3411 },
+    { processo:'Alto Solimões: Tikuna',  orcado:320941,  executado:48946.80,  pct:0.1525 },
   ];
   const FIN_TOTAL = 6109371;
-  const FIN_PCT_PONDERADA = 0.3696;
+  const FIN_EXECUTADO = 2229816.96;
+  const FIN_PCT_PONDERADA = 0.3650;
+
+  const IMPACTO = [
+    { n:17,      l:'Terras Indígenas' },
+    { n:32,      l:'Povos com relação direta', sub:'+ 33 povos via UMIAB' },
+    { n:357,     l:'Aldeias / comunidades' },
+    { n:26,      l:'Organizações indígenas parceiras' },
+    { n:5955212, l:'Hectares de TIs atendidas' },
+    { n:84854,   l:'População total estimada', sub:'na zona de atuação da ACT' },
+    { n:5,       l:'TIs em articulação para demarcação' },
+    { n:45,      l:'Oficinas previstas no POA' },
+  ];
+  const BENEFICIARIOS = { diretos:6319, indiretos:20567 };
+
+  const OFICINAS = [
+    { processo:'Alto Solimões: Kokama', n:10 },
+    { processo:'Alto Solimões: Tikuna', n:9 },
+    { processo:'Tocantins',             n:8 },
+    { processo:'Japurá',                n:5 },
+    { processo:'Wai Wai',               n:4 },
+    { processo:'Xingu',                 n:3 },
+    { processo:'Tumucumaque',           n:2 },
+    { processo:'Yanomami',              n:2 },
+    { processo:'Outros',                n:2 },
+  ];
+
+  const DESTAQUES = [
+    { regiao:'Alto Solimões · Kokama', num:'3.915', unid:'beneficiários diretos', texto:'Ações de fortalecimento institucional junto ao povo Kokama, com 3 Terras Indígenas com RCIDs elaborados ou em elaboração.' },
+    { regiao:'Alto Solimões · Baixo Içá', num:'331.561', unid:'ha', texto:'Área impactada pela demarcação da TI Kokama do Baixo Içá.' },
+    { regiao:'Japurá', num:'795.000', unid:'ha', texto:'Indicados para monitoramento territorial, com 607 beneficiários diretos nas TIs Uneiuxi e Paraná do Boá-Boá.' },
+    { regiao:'Alto Solimões · Tikuna', num:'123.000', unid:'ha', texto:'Área associada à atuação junto ao povo Tikuna.' },
+    { regiao:'Tumucumaque', num:'450', unid:'beneficiários diretos', texto:'40 em medicina indígena, 160 em educação diferenciada e 250 na casa de apoio.' },
+    { regiao:'Xingu', num:'110', unid:'participações diretas', texto:'Distribuídas entre formação, incêndios, monitoramento, fortalecimento associativo e medicina indígena.' },
+    { regiao:'Ilha do Bananal · Tocantins', num:'60', unid:'participações diretas', texto:'Em recuperação florestal, consulta prévia, incidência e combate a incêndios.' },
+  ];
 
   const PROCESSOS = [
     { nome:'Alto Solimões: Kokama', resultados:4, estrategiasTxt:'1 Governança · 3 Território',
@@ -964,7 +1080,7 @@
 
   const POVOS = ['Tiriyó','Katxuyana','Txikuyana','Waiana','Apalai','Galibi Marworno','Kokama','Tikuna','Nadëb','Kanamari','Miranha','Yanomami','Waiwai','Yawalapiti','Wauja','Mehinaku','Kuikuro','Kalapalo','Matipu','Nahfukua','Naruvotu','Kamayura','Aweti','Trumai','Ikpeng','Kawaiwete','Yudja','Kisedje','Tapayuna','Ãwa (Avá-canoeiro)','Krahô-Kanela','Krahô'];
 
-  const ESTRAT_MAP = { gov:ESTRATEGIAS[0], terr:ESTRATEGIAS[1], meios:ESTRATEGIAS[2], sem:ESTRATEGIAS[3], trans:ESTRATEGIAS[4] };
+  const ESTRAT_MAP = Object.fromEntries([...ESTRATEGIAS, SEM_ESTRATEGIA].map(s => [s.key, s]));
 
   /* ============== HELPERS ============== */
   const fmtInt = n => n.toLocaleString('pt-BR');
@@ -991,6 +1107,31 @@
     <div class="kpi-tile reveal" style="transition-delay:${i*60}ms">
       <span class="kpi-num" data-count="${k.n}">0</span>
       <span class="kpi-label">${k.l}</span>
+    </div>`).join('');
+
+  /* ============== RENDER: impacto ============== */
+  document.getElementById('impGrid').innerHTML = IMPACTO.map((k,i) => `
+    <div class="kpi-tile reveal" style="transition-delay:${(i%4)*60}ms">
+      <span class="kpi-num" data-count="${k.n}">0</span>
+      <span class="kpi-label">${k.l}</span>
+      ${k.sub ? `<span class="kpi-sub">${k.sub}</span>` : ''}
+    </div>`).join('');
+
+  const oficinasMax = Math.max(...OFICINAS.map(o => o.n));
+  document.getElementById('oficinasList').innerHTML = OFICINAS.map(o => `
+    <div class="barrow">
+      <div class="barrow-label"><span class="text"><span class="name">${o.processo}</span></span></div>
+      <div class="bartrack">
+        <div class="barfill" data-width="${(o.n / oficinasMax * 100).toFixed(1)}" style="background-color:var(--olive);"></div>
+      </div>
+      <div class="barrow-val">${o.n}</div>
+    </div>`).join('');
+
+  document.getElementById('destGrid').innerHTML = DESTAQUES.map((d,i) => `
+    <div class="dest-card reveal" style="transition-delay:${(i%3)*70}ms">
+      <span class="dest-region">${d.regiao}</span>
+      <span class="dest-num">${d.num}<small>${d.unid}</small></span>
+      <p class="dest-text">${d.texto}</p>
     </div>`).join('');
 
   /* ============== RENDER: strategy bars ============== */
@@ -1040,13 +1181,15 @@
           <div class="fin-bar-track"><div class="fin-bar-fill" data-width="${barPct}"></div></div>
           <span class="fin-val">${fmtBRL(r.orcado)}</span>
         </td>
+        <td><span class="fin-val">${fmtBRL(r.executado)}</span></td>
         <td><span class="status-chip ${st.cls}"><span class="dot"></span>${fmtPct0(r.pct)} · ${st.label}</span></td>
       </tr>`;
     }).join('') + `
       <tr class="total-row">
         <td>TOTAL</td>
         <td><span class="fin-val">${fmtBRL(FIN_TOTAL)}</span></td>
-        <td><span class="status-chip status-mid"><span class="dot"></span>${fmtPct1(FIN_PCT_PONDERADA)} · ponderada</span></td>
+        <td><span class="fin-val">${fmtBRL(FIN_EXECUTADO)}</span></td>
+        <td><span class="status-chip status-mid"><span class="dot"></span>${(FIN_PCT_PONDERADA*100).toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 })}% · ponderada</span></td>
       </tr>`;
     requestAnimationFrame(() => {
       finBody.querySelectorAll('.fin-bar-fill').forEach(el => { el.style.width = el.dataset.width + '%'; });
@@ -1221,6 +1364,19 @@
     });
   }, { threshold:.3 });
   barIo.observe(document.getElementById('barlist'));
+  barIo.observe(document.getElementById('oficinasList'));
+
+  const benefIo = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting){
+        const tot = BENEFICIARIOS.diretos + BENEFICIARIOS.indiretos;
+        document.getElementById('segDir').style.width = (BENEFICIARIOS.diretos / tot * 100).toFixed(1) + '%';
+        document.getElementById('segInd').style.width = (BENEFICIARIOS.indiretos / tot * 100).toFixed(1) + '%';
+        benefIo.unobserve(en.target);
+      }
+    });
+  }, { threshold:.5 });
+  benefIo.observe(document.getElementById('benefBar'));
 
   const segIo = new IntersectionObserver(entries => {
     entries.forEach(en => {
