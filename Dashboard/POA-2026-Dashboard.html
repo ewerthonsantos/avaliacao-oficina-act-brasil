@@ -788,7 +788,7 @@
         </div>
         <div class="gauge-copy">
           <p class="gauge-label">Execução física</p>
-          <p class="gauge-detail">75 de 135 atividades iniciadas ou realizadas <em>(levantamento até agosto)</em></p>
+          <p class="gauge-detail">110 de 135 atividades iniciadas ou realizadas</p>
         </div>
       </div>
       <div class="gauge-card reveal">
@@ -801,12 +801,12 @@
         </div>
         <div class="gauge-copy">
           <p class="gauge-label">Execução financeira</p>
-          <p class="gauge-detail">R$ 3,56 M executados de R$ 6,22 M orçados <em>(jan–nov)</em></p>
+          <p class="gauge-detail">R$ 3.561.963 executados de R$ 6.217.510 orçados · saldo de R$ 2.655.547 <em>(jan–nov)</em></p>
         </div>
       </div>
     </div>
 
-    <p class="hero-insight reveal">Com os dados financeiros até novembro, a <b>execução orçamentária (57,29%) alcançou o ritmo das entregas</b> — a execução física foi de 55,6% no levantamento até agosto. <b>Financeiro atualizado com dados de janeiro a novembro de 2026 (prévia V4).</b></p>
+    <p class="hero-insight reveal">Entregas <b>à frente do ritmo financeiro</b>: a execução física (81,5%) supera em cerca de 24 pontos a execução orçamentária (57,29%). <b>Financeiro com dados de janeiro a novembro de 2026 (prévia V4): R$ 3.561.963,22 executados e R$ 2.655.546,78 de saldo a executar.</b></p>
 
     <div class="scroll-cue"><span class="dot"></span> Role para explorar o painel</div>
   </div>
@@ -826,15 +826,15 @@
     <div class="progress-band reveal">
       <div class="progress-band-top">
         <strong>Andamento das atividades</strong>
-        <span>75 iniciadas/realizadas · 60 não iniciadas · 135 no total</span>
+        <span>110 iniciadas/realizadas · 25 não iniciadas · 135 no total</span>
       </div>
       <div class="segbar">
         <div class="seg-a" id="segA"></div>
         <div class="seg-b" id="segB" style="flex:1;"></div>
       </div>
       <div class="seg-legend">
-        <div class="seg-legend-item"><span class="sw" style="background:var(--olive);"></span>Iniciadas / realizadas — 55,6%</div>
-        <div class="seg-legend-item"><span class="sw" style="background:var(--line);"></span>Não iniciadas — 44,4%</div>
+        <div class="seg-legend-item"><span class="sw" style="background:var(--olive);"></span>Iniciadas / realizadas — 81,5%</div>
+        <div class="seg-legend-item"><span class="sw" style="background:var(--line);"></span>Não iniciadas — 18,5%</div>
       </div>
     </div>
   </div>
@@ -1054,13 +1054,13 @@
   "use strict";
 
   /* ============== DATA ==============
-     - Atividades, estratégias e execução física: "Informações para dashboard (2).xlsx" (levantamento até agosto)
+     - Atividades e estratégias: "Informações para dashboard (2).xlsx"; execução física atualizada: 110 de 135 atividades (dez/2026)
      - Financeiro (orçado, executado jan–nov, por processo, resultado e mês) e resultados por processo:
        "01- V4_Prévia Monitoramento Saldos - Jan_Nov_2026.xlsx"
      - Aldeias, área, população, organizações e resultados concretos: aba "Dados Gerais" de
        "02-ACT-BR_2026_Banco de dados e monitoramento programa_09122026.xlsx"
      - Beneficiários, oficinas e destaques: "Contribuição Monitoramento Programas do Brasil_CLC OUT 2026" ============== */
-  const KPI = { processos:11, atividades:135, resultados:46, iniciadas:75, naoIniciadas:60, pctExecucao:0.5556 };
+  const KPI = { processos:11, atividades:135, resultados:46, iniciadas:110, naoIniciadas:25, pctExecucao:110/135 };
 
   const ESTRATEGIAS = [
     { key:'gov',   nome:'Governança',      sub:'Governance',   total:58, pct:58/135, color:'var(--data-governanca)' },
